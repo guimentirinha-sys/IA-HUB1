@@ -1,0 +1,32 @@
+
+name: Extrair arquivos do AI HUB
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Extrair ZIP
+        run: |
+          mkdir -p arquivos
+          unzip -o AI-HUB-v0.1.zip -d arquivos
+          find arquivos -type f -exec cp -n {} . \;
+
+      - name: Salvar arquivos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --cached --quiet || git commit -m "Extrair arquivos do AI HUB"
+          git push
