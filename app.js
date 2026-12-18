@@ -1,17 +1,10 @@
 const promptBox=document.getElementById('prompt');
-const copyButton=document.getElementById('copyPrompt');
 const clearButton=document.getElementById('clearPrompt');
 const status=document.getElementById('copyStatus');
 const saved=localStorage.getItem('aihub_prompt');
 if(saved) promptBox.value=saved;
 promptBox.addEventListener('input',()=>localStorage.setItem('aihub_prompt',promptBox.value));
-copyButton.addEventListener('click',async()=>{
-  const value=promptBox.value.trim();
-  if(!value){status.textContent='Escreva uma instrução antes de copiar.';return;}
-  try{await navigator.clipboard.writeText(value);status.textContent='Instrução copiada. Abra as IAs selecionadas e cole.';}
-  catch(e){promptBox.select();status.textContent='Selecione o texto e use Copiar no menu do celular.';}
-});
-clearButton.addEventListener('click',()=>{promptBox.value='';localStorage.removeItem('aihub_prompt');status.textContent='Campo limpo.';});
+clearButton.addEventListener('click',()=>{promptBox.value='';localStorage.removeItem('aihub_prompt');status.textContent='Texto apagado.';});
 const filters=[...document.querySelectorAll('.filter')];
 const cards=[...document.querySelectorAll('.tool-card')];
 filters.forEach(button=>button.addEventListener('click',()=>{
@@ -34,10 +27,21 @@ document.getElementById('selectAll').addEventListener('click',()=>{
   updateSelected();
   document.getElementById('selectAll').textContent=shouldSelect?'Desmarcar visíveis':'Selecionar todas';
 });
-document.getElementById('openSelected').addEventListener('click',()=>{
+document.getElementById('sendPrompt').addEventListener('click',async()=>{
+  const value=promptBox.value.trim();
   const urls=checks.filter(c=>c.checked).map(c=>c.value);
-  if(!urls.length){status.textContent='Selecione pelo menos uma IA primeiro.';return;}
-  urls.forEach(url=>window.open(url,'_blank','noopener'));
-  status.textContent='Plataformas abertas. Copie sua instrução e cole em cada conversa.';
+  if(!value){status.textContent='Escreva sua instrução primeiro.';promptBox.focus();return;}
+  if(!urls.length){status.textContent='Selecione pelo menos uma IA na lista abaixo.';return;}
+  // Open immediately from the user gesture to reduce popup blocking.
+  let opened=0;
+  urls.forEach(url=>{const tab=window.open(url,'_blank');if(tab)opened++;});
+  try{
+    await navigator.clipboard.writeText(value);
+    status.textContent=opened===urls.length
+      ? 'Texto copiado e '+opened+' plataformas abertas. Em cada uma, toque no campo de mensagem e cole.'
+      : 'Texto copiado. O navegador bloqueou algumas abas; abra as IAs selecionadas tocando nos cartões.';
+  }catch(e){
+    status.textContent='As plataformas foram abertas. A cópia automática foi bloqueada; mantenha o texto pressionado e escolha Copiar.';
+  }
 });
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
