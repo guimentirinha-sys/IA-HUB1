@@ -26,15 +26,15 @@
         <div class="section-head"><div><span class="kicker">01 / SUA TAREFA</span><h2>Escreva uma instrução</h2></div><span class="spark">✦</span></div>
         <textarea id="prompt" rows="4" placeholder="Ex.: Analise esta ideia de negócio, encontre os riscos e proponha melhorias..."></textarea>
         <div class="composer-actions">
-          <button class="btn btn-primary" id="copyPrompt">Copiar instrução <span>↗</span></button>
-          <button class="btn btn-quiet" id="clearPrompt">Limpar</button>
+          <button class="btn btn-primary" id="sendPrompt" type="button">Enviar para IAs selecionadas ↗</button>
+          <button class="btn btn-quiet" id="clearPrompt" type="button">Limpar</button>
         </div>
-        <p class="hint" id="copyStatus" aria-live="polite">A instrução fica neste aparelho. Você escolhe para qual IA enviá-la.</p>
+        <p class="hint" id="copyStatus" aria-live="polite">Selecione as IAs abaixo. O AI HUB prepara o texto e abre as plataformas para você colar e enviar.</p>
       </section>
 
       <section class="tools-section">
         <div class="section-head"><div><span class="kicker">02 / FERRAMENTAS</span><h2>Suas IAs</h2></div><span class="count" id="toolCount">09</span></div>
-        <div class="selection-bar"><span id="selectedCount">0 IAs selecionadas</span><button class="btn btn-primary" id="openSelected" type="button">Abrir selecionadas ↗</button><button class="btn btn-quiet" id="selectAll" type="button">Selecionar todas</button></div>
+        <div class="selection-bar"><span id="selectedCount">0 IAs selecionadas</span><button class="btn btn-quiet" id="selectAll" type="button">Selecionar todas</button></div>
         <div class="filters" role="group" aria-label="Filtrar ferramentas">
           <button class="filter active" data-filter="all">Todas</button>
           <button class="filter" data-filter="chat">Chat</button>
@@ -59,7 +59,7 @@
         <div><b>Como funciona nesta primeira versão</b><p>O AI HUB organiza os acessos e prepara sua instrução. Ao tocar em uma IA, a plataforma oficial abre em outra aba. Você cola a instrução lá. Integração automática entre modelos será uma etapa posterior e só será adicionada quando houver uma API oficial gratuita disponível.</p></div>
       </section>
     </main>
-    <footer><span>AI HUB <b>·</b> versão 0.2</span><span>Feito para evoluir.</span></footer>
+    <footer><span>AI HUB <b>·</b> versão 0.3</span><span>Feito para evoluir.</span></footer>
   </div>
   <script src="app.js"></script>
 </body>
