@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="AI HUB — sua central de ferramentas de inteligência artificial.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>AI HUB</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="AI HUB início"><span class="brand-mark">✳</span><span>AI <b>HUB</b></span></a>
+      <span class="status"><i></i> Central pessoal</span>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">UM LUGAR. VÁRIAS INTELIGÊNCIAS.</p>
+        <h1>O que vamos<br><span>criar hoje?</span></h1>
+        <p class="sub">Escolha uma ferramenta, prepare sua instrução e abra a plataforma oficial.</p>
+      </section>
+
+      <section class="composer panel">
+        <div class="section-head"><div><span class="kicker">01 / SUA TAREFA</span><h2>Escreva uma instrução</h2></div><span class="spark">✦</span></div>
+        <textarea id="prompt" rows="4" placeholder="Ex.: Analise esta ideia de negócio, encontre os riscos e proponha melhorias..."></textarea>
+        <div class="composer-actions">
+          <button class="btn btn-primary" id="copyPrompt">Copiar instrução <span>↗</span></button>
+          <button class="btn btn-quiet" id="clearPrompt">Limpar</button>
+        </div>
+        <p class="hint" id="copyStatus" aria-live="polite">A instrução fica neste aparelho. Você escolhe para qual IA enviá-la.</p>
+      </section>
+
+      <section class="tools-section">
+        <div class="section-head"><div><span class="kicker">02 / FERRAMENTAS</span><h2>Suas IAs</h2></div><span class="count" id="toolCount">09</span></div>
+        <div class="filters" role="group" aria-label="Filtrar ferramentas">
+          <button class="filter active" data-filter="all">Todas</button>
+          <button class="filter" data-filter="chat">Chat</button>
+          <button class="filter" data-filter="create">Imagem e vídeo</button>
+          <button class="filter" data-filter="work">Produtividade</button>
+        </div>
+        <div class="tool-grid" id="toolGrid">
+          <a class="tool-card" data-category="chat" href="https://chatgpt.com/" target="_blank" rel="noopener"><span class="tool-icon violet">✳</span><span class="tool-info"><b>ChatGPT</b><small>Conversar e analisar</small></span><span class="launch">↗</span></a>
+          <a class="tool-card" data-category="chat" href="https://gemini.google.com/" target="_blank" rel="noopener"><span class="tool-icon blue">✧</span><span class="tool-info"><b>Gemini</b><small>Assistente do Google</small></span><span class="launch">↗</span></a>
+          <a class="tool-card" data-category="chat" href="https://claude.ai/" target="_blank" rel="noopener"><span class="tool-icon orange">◉</span><span class="tool-info"><b>Claude</b><small>Texto e programação</small></span><span class="launch">↗</span></a>
+          <a class="tool-card" data-category="chat" href="https://muse.ai/" target="_blank" rel="noopener"><span class="tool-icon pink">✺</span><span class="tool-info"><b>Meta Muse</b><small>Agente pessoal da Meta</small></span><span class="launch">↗</span></a>
+          <a class="tool-card" data-category="chat" href="https://chat.deepseek.com/" target="_blank" rel="noopener"><span class="tool-icon cyan">⌘</span><span class="tool-info"><b>DeepSeek</b><small>Raciocínio e código</small></span><span class="launch">↗</span></a>
+          <a class="tool-card" data-category="chat" href="https://grok.com/" target="_blank" rel="noopener"><span class="tool-icon light">𝕏</span><span class="tool-info"><b>Grok</b><small>Assistente da xAI</small></span><span class="launch">↗</span></a>
+          <a class="tool-card" data-category="create" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener"><span class="tool-icon red">▶</span><span class="tool-info"><b>Google Flow</b><small>Vídeo com Veo</small></span><span class="launch">↗</span></a>
+          <a class="tool-card" data-category="work" href="https://copilot.microsoft.com/" target="_blank" rel="noopener"><span class="tool-icon blue">⌬</span><span class="tool-info"><b>Copilot</b><small>Produtividade</small></span><span class="launch">↗</span></a>
+          <a class="tool-card" data-category="chat" href="https://chat.mistral.ai/" target="_blank" rel="noopener"><span class="tool-icon dark">M</span><span class="tool-info"><b>Mistral Le Chat</b><small>Assistente de IA</small></span><span class="launch">↗</span></a>
+        </div>
+      </section>
+
+      <section class="note panel">
+        <span class="note-icon">i</span>
+        <div><b>Como funciona nesta primeira versão</b><p>O AI HUB organiza os acessos e prepara sua instrução. Ao tocar em uma IA, a plataforma oficial abre em outra aba. Você cola a instrução lá. Integração automática entre modelos será uma etapa posterior e só será adicionada quando houver uma API oficial gratuita disponível.</p></div>
+      </section>
+    </main>
+    <footer><span>AI HUB <b>·</b> versão 0.1</span><span>Feito para evoluir.</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
