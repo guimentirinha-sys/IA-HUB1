@@ -34,6 +34,7 @@
 
       <section class="tools-section">
         <div class="section-head"><div><span class="kicker">02 / FERRAMENTAS</span><h2>Suas IAs</h2></div><span class="count" id="toolCount">09</span></div>
+        <div class="selection-bar"><span id="selectedCount">0 IAs selecionadas</span><button class="btn btn-primary" id="openSelected" type="button">Abrir selecionadas ↗</button><button class="btn btn-quiet" id="selectAll" type="button">Selecionar todas</button></div>
         <div class="filters" role="group" aria-label="Filtrar ferramentas">
           <button class="filter active" data-filter="all">Todas</button>
           <button class="filter" data-filter="chat">Chat</button>
@@ -41,15 +42,15 @@
           <button class="filter" data-filter="work">Produtividade</button>
         </div>
         <div class="tool-grid" id="toolGrid">
-          <a class="tool-card" data-category="chat" href="https://chatgpt.com/" target="_blank" rel="noopener"><span class="tool-icon violet">✳</span><span class="tool-info"><b>ChatGPT</b><small>Conversar e analisar</small></span><span class="launch">↗</span></a>
-          <a class="tool-card" data-category="chat" href="https://gemini.google.com/" target="_blank" rel="noopener"><span class="tool-icon blue">✧</span><span class="tool-info"><b>Gemini</b><small>Assistente do Google</small></span><span class="launch">↗</span></a>
-          <a class="tool-card" data-category="chat" href="https://claude.ai/" target="_blank" rel="noopener"><span class="tool-icon orange">◉</span><span class="tool-info"><b>Claude</b><small>Texto e programação</small></span><span class="launch">↗</span></a>
-          <a class="tool-card" data-category="chat" href="https://muse.ai/" target="_blank" rel="noopener"><span class="tool-icon pink">✺</span><span class="tool-info"><b>Meta Muse</b><small>Agente pessoal da Meta</small></span><span class="launch">↗</span></a>
-          <a class="tool-card" data-category="chat" href="https://chat.deepseek.com/" target="_blank" rel="noopener"><span class="tool-icon cyan">⌘</span><span class="tool-info"><b>DeepSeek</b><small>Raciocínio e código</small></span><span class="launch">↗</span></a>
-          <a class="tool-card" data-category="chat" href="https://grok.com/" target="_blank" rel="noopener"><span class="tool-icon light">𝕏</span><span class="tool-info"><b>Grok</b><small>Assistente da xAI</small></span><span class="launch">↗</span></a>
-          <a class="tool-card" data-category="create" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener"><span class="tool-icon red">▶</span><span class="tool-info"><b>Google Flow</b><small>Vídeo com Veo</small></span><span class="launch">↗</span></a>
-          <a class="tool-card" data-category="work" href="https://copilot.microsoft.com/" target="_blank" rel="noopener"><span class="tool-icon blue">⌬</span><span class="tool-info"><b>Copilot</b><small>Produtividade</small></span><span class="launch">↗</span></a>
-          <a class="tool-card" data-category="chat" href="https://chat.mistral.ai/" target="_blank" rel="noopener"><span class="tool-icon dark">M</span><span class="tool-info"><b>Mistral Le Chat</b><small>Assistente de IA</small></span><span class="launch">↗</span></a>
+          <div class="tool-card" data-category="chat"><label class="tool-select"><input class="tool-check" type="checkbox" value="https://chatgpt.com/" aria-label="Selecionar IA"><span>Usar</span></label><a class="tool-main" href="https://chatgpt.com/" target="_blank" rel="noopener"><span class="tool-icon violet">✳</span><span class="tool-info"><b>ChatGPT</b><small>Conversar e analisar</small></span><span class="launch">↗</span></a></div>
+          <div class="tool-card" data-category="chat"><label class="tool-select"><input class="tool-check" type="checkbox" value="https://gemini.google.com/" aria-label="Selecionar IA"><span>Usar</span></label><a class="tool-main" href="https://gemini.google.com/" target="_blank" rel="noopener"><span class="tool-icon blue">✧</span><span class="tool-info"><b>Gemini</b><small>Assistente do Google</small></span><span class="launch">↗</span></a></div>
+          <div class="tool-card" data-category="chat"><label class="tool-select"><input class="tool-check" type="checkbox" value="https://claude.ai/" aria-label="Selecionar IA"><span>Usar</span></label><a class="tool-main" href="https://claude.ai/" target="_blank" rel="noopener"><span class="tool-icon orange">◉</span><span class="tool-info"><b>Claude</b><small>Texto e programação</small></span><span class="launch">↗</span></a></div>
+          <div class="tool-card" data-category="chat"><label class="tool-select"><input class="tool-check" type="checkbox" value="https://muse.ai/" aria-label="Selecionar IA"><span>Usar</span></label><a class="tool-main" href="https://muse.ai/" target="_blank" rel="noopener"><span class="tool-icon pink">✺</span><span class="tool-info"><b>Meta Muse</b><small>Agente pessoal da Meta</small></span><span class="launch">↗</span></a></div>
+          <div class="tool-card" data-category="chat"><label class="tool-select"><input class="tool-check" type="checkbox" value="https://chat.deepseek.com/" aria-label="Selecionar IA"><span>Usar</span></label><a class="tool-main" href="https://chat.deepseek.com/" target="_blank" rel="noopener"><span class="tool-icon cyan">⌘</span><span class="tool-info"><b>DeepSeek</b><small>Raciocínio e código</small></span><span class="launch">↗</span></a></div>
+          <div class="tool-card" data-category="chat"><label class="tool-select"><input class="tool-check" type="checkbox" value="https://grok.com/" aria-label="Selecionar IA"><span>Usar</span></label><a class="tool-main" href="https://grok.com/" target="_blank" rel="noopener"><span class="tool-icon light">𝕏</span><span class="tool-info"><b>Grok</b><small>Assistente da xAI</small></span><span class="launch">↗</span></a></div>
+          <div class="tool-card" data-category="create"><label class="tool-select"><input class="tool-check" type="checkbox" value="https://labs.google/fx/tools/flow" aria-label="Selecionar IA"><span>Usar</span></label><a class="tool-main" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener"><span class="tool-icon red">▶</span><span class="tool-info"><b>Google Flow</b><small>Vídeo com Veo</small></span><span class="launch">↗</span></a></div>
+          <div class="tool-card" data-category="work"><label class="tool-select"><input class="tool-check" type="checkbox" value="https://copilot.microsoft.com/" aria-label="Selecionar IA"><span>Usar</span></label><a class="tool-main" href="https://copilot.microsoft.com/" target="_blank" rel="noopener"><span class="tool-icon blue">⌬</span><span class="tool-info"><b>Copilot</b><small>Produtividade</small></span><span class="launch">↗</span></a></div>
+          <div class="tool-card" data-category="chat"><label class="tool-select"><input class="tool-check" type="checkbox" value="https://chat.mistral.ai/" aria-label="Selecionar IA"><span>Usar</span></label><a class="tool-main" href="https://chat.mistral.ai/" target="_blank" rel="noopener"><span class="tool-icon dark">M</span><span class="tool-info"><b>Mistral Le Chat</b><small>Assistente de IA</small></span><span class="launch">↗</span></a></div>
         </div>
       </section>
 
@@ -58,7 +59,7 @@
         <div><b>Como funciona nesta primeira versão</b><p>O AI HUB organiza os acessos e prepara sua instrução. Ao tocar em uma IA, a plataforma oficial abre em outra aba. Você cola a instrução lá. Integração automática entre modelos será uma etapa posterior e só será adicionada quando houver uma API oficial gratuita disponível.</p></div>
       </section>
     </main>
-    <footer><span>AI HUB <b>·</b> versão 0.1</span><span>Feito para evoluir.</span></footer>
+    <footer><span>AI HUB <b>·</b> versão 0.2</span><span>Feito para evoluir.</span></footer>
   </div>
   <script src="app.js"></script>
 </body>
